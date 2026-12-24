@@ -4,11 +4,20 @@
 
 ## 安裝
 
+拿到 `EasyTV-Setup.exe`（可以放 USB）→ 點兩下 → 按「安裝」。桌面會出現「電視」，不需要系統管理員權限。
+
+- 適用 Windows 10／11，需要網路。缺少 WebView2 元件時，安裝程式會帶你到微軟下載。
+- 安裝檔沒有付費的數位簽章，Windows 可能顯示「Windows 已保護您的電腦」：按「其他資訊」→「仍要執行」。
+- 更新：直接執行新版安裝檔，頻道設定會保留。
+- 移除：Windows「設定」→「應用程式」→「電視」。設定與觀看紀錄會留在 `%LOCALAPPDATA%\EasyTV`，不要的話可自行刪除。
+
+### 從原始碼建置
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Shortcut
+powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-不需要安裝任何開發工具。完成後桌面會有「電視」捷徑。要給另一台電腦用，把整個 `dist\EasyTV` 資料夾複製過去，執行 `EasyTV.exe`（Windows 11 可直接用；Windows 10 若缺 WebView2 會提示）。
+不需要安裝任何開發工具。會產生 `dist\EasyTV-Setup.exe`（安裝檔）和 `dist\EasyTV`（免安裝版，整個資料夾複製即可用）。加 `-Shortcut` 會在桌面建立指向 `dist\EasyTV` 的捷徑。
 
 ## 操作
 
