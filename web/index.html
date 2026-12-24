@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>電視</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="watch">
+
+<div id="screen"></div>
+<!-- 蓋在影片上接住所有點擊，避免誤觸暫停或跳到 YouTube 網頁 -->
+<div id="touch"></div>
+
+<!-- 換台中 / 沒訊號 -->
+<section id="cover" hidden>
+  <div class="cover-num"></div>
+  <div class="cover-name"></div>
+  <p class="cover-msg"></p>
+  <button id="retry" class="big primary" hidden>再試一次</button>
+</section>
+
+<!-- 遙控器：碰一下畫面就出現 -->
+<div id="remote" hidden>
+  <div class="keys">
+    <div class="pair"><button id="prev" class="big">上一台</button><button id="next" class="big">下一台</button></div>
+    <button id="guide-open" class="big primary">選台<small><b class="now-num"></b> <span class="now-name"></span></small></button>
+    <div class="pair"><button id="vol-down" class="big">小聲</button><button id="vol-up" class="big">大聲</button></div>
+    <button id="off" class="big off">關電視</button>
+  </div>
+</div>
+
+<div id="volume" class="toast" hidden><span>聲音</span><div class="track"><i></i></div><b></b></div>
+<div id="digits" class="toast" hidden></div>
+<div id="battery" hidden>電快沒了，請插上充電線</div>
+
+<!-- 選台 -->
+<section id="guide" class="page" hidden>
+  <nav id="tabs"></nav>
+  <div id="cards"></div>
+  <footer>
+    <button id="guide-close" class="big">回去看電視</button>
+    <button id="settings-open" class="quiet">家人設定（按住 3 秒）</button>
+  </footer>
+</section>
+
+<!-- 還在看嗎 -->
+<section id="still" class="page center" hidden>
+  <h1>還在看電視嗎？</h1>
+  <button id="still-yes" class="big primary huge">繼續看</button>
+  <p>沒有按的話，<b id="still-sec">60</b> 秒後會自動關掉</p>
+</section>
+
+<!-- 待機 -->
+<section id="standby" hidden>
+  <div id="clock"></div>
+  <div id="date"></div>
+  <button id="on" class="big primary huge">開電視</button>
+</section>
+
+<!-- 家人設定 -->
+<section id="settings" class="page" hidden>
+  <header><h1>家人設定</h1><button id="settings-close" class="mid primary">完成，回去看電視</button></header>
+  <div class="cols">
+    <div>
+      <h2>頻道</h2>
+      <form id="add">
+        <input id="add-text" type="text" autocomplete="off" spellcheck="false" aria-label="加入頻道" placeholder="頻道名稱，或貼上 YouTube 網址">
+        <button class="mid">尋找</button>
+      </form>
+      <div id="add-result"></div>
+      <ul id="ch-list"></ul>
+    </div>
+    <div>
+      <h2>畫質</h2>
+      <div class="choice" data-key="quality">
+        <button class="mid" data-val="eco">省電（720p）</button><button class="mid" data-val="sharp">清晰（1080p）</button>
+      </div>
+      <h2>沒人操作時自動關閉</h2>
+      <div class="choice" data-key="idleHours">
+        <button class="mid" data-val="2">2 小時</button><button class="mid" data-val="4">4 小時</button><button class="mid" data-val="8">8 小時</button><button class="mid" data-val="0">不要關</button>
+      </div>
+      <div id="native-only">
+        <h2>電腦開機後自動打開電視</h2>
+        <div class="choice" id="autostart">
+          <button class="mid" data-val="true">要</button><button class="mid" data-val="false">不要</button>
+        </div>
+        <h2>其他</h2>
+        <button id="quit" class="mid">離開，回到 Windows</button>
+      </div>
+      <button id="reset" class="mid danger">全部恢復原狀</button>
+      <h2>鍵盤操作</h2>
+      <p class="help">↑ ↓ 換台　← → 聲音　Enter 選台<br>數字鍵 直接輸入台號　Esc 返回</p>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

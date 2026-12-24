@@ -1,0 +1,127 @@
+/* 深色、大字、高對比。刻意沒有動畫和模糊效果：靜止的畫面不耗電。 */
+:root {
+  --u: min(1vw, 1.7vh);           /* 所有尺寸跟著螢幕縮放 */
+  --bg: #14181d;
+  --key: #2b333d;
+  --key-down: #414d5b;
+  --text: #fbf8f0;
+  --dim: #b9c0c8;
+  --go: #ffc83d;                  /* 主要動作，像遙控器上最亮的那顆 */
+  --off: #c23a2e;
+  --news: #6db3ff; --drama: #ff9d8a; --show: #ffd166; --life: #7fd99a; --music: #d3a6ff; --mine: #e6e6e6;
+}
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #000; color: var(--text); }
+body {
+  font: 700 calc(2.4 * var(--u)) / 1.35 "Microsoft JhengHei UI", "PingFang TC", "Noto Sans TC", sans-serif;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+body.resting { cursor: none; }
+* { scrollbar-color: var(--key-down) transparent; }
+
+#screen { position: fixed; left: 0; top: 0; transform-origin: 0 0; background: #000; }
+#screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+#touch { position: fixed; inset: 0; }
+
+button {
+  font: inherit; color: var(--text); background: var(--key); border: 0; cursor: pointer;
+  border-radius: calc(1.2 * var(--u)); touch-action: manipulation;
+}
+body.resting button { cursor: none; }
+button:active { background: var(--key-down); }
+button:focus-visible, input:focus-visible { outline: calc(.6 * var(--u)) solid #fff; outline-offset: calc(.3 * var(--u)); }
+.big { font-size: calc(3.8 * var(--u)); min-height: calc(11 * var(--u)); padding: 0 calc(3 * var(--u)); white-space: nowrap; }
+.huge { font-size: calc(6 * var(--u)); min-height: calc(17 * var(--u)); padding: 0 calc(8 * var(--u)); }
+.mid { font-size: calc(1.9 * var(--u)); min-height: calc(4.8 * var(--u)); padding: 0 calc(1.8 * var(--u)); border-radius: calc(.8 * var(--u)); }
+.primary { background: var(--go); color: #1d1600; }
+.primary:active { background: #ffdc80; }
+.off { background: var(--off); }
+.off:active { background: #dd5a4d; }
+
+/* 換台 */
+#cover { position: fixed; inset: 0 0 var(--bar, 0) 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+#cover button { pointer-events: auto; margin-top: calc(3 * var(--u)); }
+.cover-num { font-size: calc(18 * var(--u)); line-height: 1; color: var(--go); }
+.cover-name { font-size: calc(8 * var(--u)); }
+.cover-msg { font-size: calc(3.2 * var(--u)); color: var(--dim); margin-top: calc(1.5 * var(--u)); }
+
+/* 遙控器：固定在底部，電視畫面會縮到它上方，不互相遮擋 */
+#remote { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); }
+.keys { padding: calc(2 * var(--u)); display: flex; justify-content: space-between; gap: calc(2.4 * var(--u)); }
+.keys .big { min-height: calc(12 * var(--u)); padding: 0 calc(1.8 * var(--u)); }
+.keys > .primary { flex: 1; min-width: 0; font-size: calc(4.4 * var(--u)); line-height: 1.2; }
+.keys small { display: block; font-size: calc(2.1 * var(--u)); overflow: hidden; text-overflow: ellipsis; }
+.pair { display: flex; gap: calc(1.2 * var(--u)); }
+
+.toast { position: fixed; left: 50%; top: calc(18 * var(--u)); transform: translateX(-50%); background: var(--bg); box-shadow: 0 0 0 calc(.4 * var(--u)) var(--key-down); border-radius: calc(1.2 * var(--u)); padding: calc(2 * var(--u)) calc(4 * var(--u)); font-size: calc(5 * var(--u)); }
+#volume { display: flex; align-items: center; gap: calc(3 * var(--u)); white-space: nowrap; }
+#volume b { width: 3.2ch; text-align: right; }
+.track { width: calc(36 * var(--u)); height: calc(3.4 * var(--u)); background: var(--key); border-radius: calc(.8 * var(--u)); overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--go); }
+#digits { font-size: calc(12 * var(--u)); line-height: 1.1; color: var(--go); }
+#battery { position: fixed; left: 0; right: 0; top: 0; padding: calc(1.2 * var(--u)); text-align: center; background: var(--off); font-size: calc(3.6 * var(--u)); pointer-events: none; }
+
+/* 選台 */
+.page { position: fixed; inset: 0; background: var(--bg); padding: calc(2.5 * var(--u)); display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
+.center { align-items: center; justify-content: center; gap: calc(5 * var(--u)); }
+.center h1 { font-size: calc(8 * var(--u)); }
+.center p { font-size: calc(3 * var(--u)); color: var(--dim); }
+#tabs { display: flex; gap: calc(1.2 * var(--u)); }
+#tabs button { flex: 1; font-size: calc(3.6 * var(--u)); min-height: calc(9 * var(--u)); white-space: nowrap; color: var(--c); }
+#tabs button[aria-selected=true] { background: var(--c); color: #14181d; }
+#cards { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(calc(8 * var(--u)), calc((100% - 3.6 * var(--u)) / 3)); gap: calc(1.8 * var(--u)); padding: calc(.9 * var(--u)); margin: calc(-.9 * var(--u)); }
+#cards button { display: flex; align-items: center; gap: calc(1.8 * var(--u)); padding: 0 calc(2.2 * var(--u)); text-align: left; font-size: calc(3.7 * var(--u)); line-height: 1.15; }
+#cards b { color: var(--c); font-size: calc(5.4 * var(--u)); min-width: 2ch; text-align: center; }
+#cards small { display: block; font-size: calc(2.1 * var(--u)); margin-top: calc(.4 * var(--u)); }
+#cards .current { background: var(--c); color: #14181d; }
+#cards .current b { color: inherit; }
+/* 超過 9 台改成四列，不必捲動 */
+#cards.dense { grid-auto-rows: minmax(calc(5.8 * var(--u)), calc((100% - 4.2 * var(--u)) / 4)); row-gap: calc(1.4 * var(--u)); }
+#cards.dense small { display: inline; margin-left: calc(1 * var(--u)); }
+footer { display: flex; justify-content: space-between; align-items: center; }
+footer .big { min-height: calc(9 * var(--u)); }
+.quiet { background: none; color: var(--dim); font-size: calc(1.8 * var(--u)); font-weight: 400; padding: calc(1.5 * var(--u)); touch-action: none; }
+
+/* 待機：近乎全黑 */
+#standby { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#clock { font-size: calc(18 * var(--u)); line-height: 1; color: var(--dim); font-weight: 400; }
+#date { font-size: calc(4 * var(--u)); color: var(--dim); margin: calc(2 * var(--u)) 0 calc(6 * var(--u)); font-weight: 400; }
+
+/* 家人設定：給年輕人用，一般字級 */
+#settings { font-size: calc(1.8 * var(--u)); font-weight: 400; }
+#settings header { display: flex; justify-content: space-between; align-items: center; }
+#settings h2 { font-size: calc(2.1 * var(--u)); margin: calc(2.2 * var(--u)) 0 calc(1 * var(--u)); }
+#settings .cols > div > h2:first-child { margin-top: 0; }
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: calc(4 * var(--u)); }
+.cols > div { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: calc(.9 * var(--u)); }
+.cols > div:last-child { display: block; }
+#add { display: flex; gap: calc(1 * var(--u)); }
+#add input { flex: 1; min-width: 0; font: inherit; color: #14181d; background: #fff; border: 0; border-radius: calc(.8 * var(--u)); padding: 0 calc(1.4 * var(--u)); user-select: text; -webkit-user-select: text; }
+#add-result { padding: calc(.8 * var(--u)) 0; color: var(--go); }
+#ch-list { flex: 1; min-height: calc(20 * var(--u)); overflow-y: auto; list-style: none; padding: 0; }
+.row { display: flex; align-items: center; gap: calc(.8 * var(--u)); padding: calc(.5 * var(--u)) 0; border-bottom: 1px solid var(--key); color: var(--text); }
+.row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row em { font-style: normal; color: var(--dim); }
+.row b { width: 2.5ch; text-align: right; color: var(--go); }
+.row.hid span, .row.hid b { opacity: .45; }
+.row .mid { min-height: calc(3.8 * var(--u)); padding: 0 calc(1.2 * var(--u)); font-size: calc(1.6 * var(--u)); }
+.choice { display: flex; gap: calc(.8 * var(--u)); }
+.choice [aria-pressed=true] { background: var(--go); color: #1d1600; }
+.danger { background: none; box-shadow: inset 0 0 0 2px var(--off); margin-top: calc(1 * var(--u)); }
+.help { color: var(--dim); line-height: 1.7; }
+
+/* 直立的 iPad */
+@media (orientation: portrait) {
+  :root { --u: min(1.45vw, 1.2vh); }
+  .keys { flex-wrap: wrap; }
+  .keys .pair { flex: 1; }
+  .keys .pair .big { flex: 1; padding: 0; }
+  .keys > .primary { flex: 1 0 60%; order: -2; }
+  .keys > .off { order: -1; }
+  #cards { grid-template-columns: repeat(2, 1fr); grid-auto-rows: calc(14 * var(--u)); }
+  #tabs { flex-wrap: wrap; }
+  .cols { grid-template-columns: 1fr; overflow-y: auto; }
+  .cols > div { overflow: visible; }
+  #ch-list { max-height: 45vh; }
+}
